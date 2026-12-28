@@ -1,11 +1,11 @@
 /* ============================================================
-   Calvin Riley — AI Orchestrator Portfolio
+   Calvin Riley II: AI Orchestrator Portfolio
    Single shared stylesheet. Static, no build step (GitHub Pages friendly).
-   Design rules live in CLAUDE.md — keep this file and that file in sync.
+   Design rules live in CLAUDE.md. Keep this file and that file in sync.
    ============================================================ */
 
 :root {
-  /* Core palette — sleek dark "AI PM" theme with a Meridian nod (forest + gold) */
+  /* Core palette: sleek dark "AI PM" theme with a Meridian nod (forest + gold) */
   --bg:        #0d1117;   /* near-black slate */
   --bg-2:      #131a23;   /* raised surface */
   --bg-3:      #1b232e;   /* card */
@@ -49,11 +49,15 @@ a:hover { text-decoration: underline; }
   border-bottom: 1px solid var(--border);
 }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.nav .brand { font-weight: 700; letter-spacing: 0.2px; color: var(--text); }
+.nav .brand { font-weight: 700; letter-spacing: 0.2px; color: var(--text); white-space: nowrap; }
 .nav .brand span { color: var(--accent); }
+.nav .links { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .nav .links a { color: var(--text-dim); margin-left: 22px; font-size: 0.92rem; }
 .nav .links a:hover { color: var(--text); text-decoration: none; }
-@media (max-width: 620px){ .nav .links a { margin-left: 14px; font-size: 0.82rem; } }
+@media (max-width: 620px){
+  .nav .wrap { height: auto; min-height: 60px; padding-top: 10px; padding-bottom: 10px; align-items: flex-start; gap: 8px; }
+  .nav .links a { margin-left: 12px; font-size: 0.82rem; }
+}
 
 /* ---------- Hero ---------- */
 .hero { padding: 84px 0 64px; border-bottom: 1px solid var(--border); }
@@ -169,6 +173,21 @@ p { color: var(--text); }
 .kpi .n { font-size: 1.5rem; font-weight: 700; color: var(--accent); font-family: var(--font-head); }
 .kpi .l { font-size: 0.85rem; color: var(--text-dim); margin-top: 4px; }
 @media (max-width: 760px){ .kpis { grid-template-columns: 1fr; } }
+
+/* ---------- Connect ---------- */
+.connect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+.connect-card {
+  background: var(--bg-3); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px; display: flex; flex-direction: column; min-height: 148px;
+  transition: border-color .2s, transform .08s;
+}
+.connect-card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+.connect-card .label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); margin: 0 0 8px; }
+.connect-card h3 { font-family: var(--font-head); font-size: 1.15rem; margin: 0 0 8px; color: var(--text); }
+.connect-card p { color: var(--text-dim); font-size: 0.92rem; margin: 0; flex-grow: 1; }
+.connect-card .more { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-top: 14px; }
+#booking-slot[hidden] { display: none !important; }
+@media (max-width: 760px) { .connect-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Footer ---------- */
 .footer { padding: 56px 0; text-align: center; }
