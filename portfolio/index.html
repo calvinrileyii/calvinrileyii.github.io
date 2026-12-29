@@ -41,7 +41,8 @@
         I research the friction, design the system, and pressure-test it before a real user is at risk.
       </p>
       <div class="cta-row">
-        <a class="btn" href="#work">See my work</a>
+        <a class="btn booking-link" href="https://book-a-time.apps.grok.bot" target="_blank" rel="noopener">Book a time</a>
+        <a class="btn ghost" href="#work">See my work</a>
         <a class="btn ghost" href="#connect">Connect</a>
       </div>
     </div>
@@ -158,14 +159,16 @@
 
   <!-- CONNECT
        Personal booking link:
-       Set data-booking-url on #connect to a public scheduling URL when one is ready.
-       The booking card stays hidden while the value is empty, so no placeholder copy is shown.
+       data-booking-url on #connect is the single source for every .booking-link on this page.
   -->
-  <section id="connect" data-booking-url="">
+  <section id="connect" data-booking-url="https://book-a-time.apps.grok.bot">
     <div class="wrap">
       <p class="section-label">Connect</p>
       <h2 class="sec">Let's talk</h2>
-      <p class="muted" style="max-width:720px;">Open to conversations about product, applied AI, PitchDesk, BookedBy9, and ISO and ISV partnerships.</p>
+      <p class="muted" style="max-width:720px;">Open to conversations about product, applied AI, PitchDesk, BookedBy9, and ISO and ISV partnerships. Book a time, or use email, LinkedIn, and GitHub.</p>
+      <div class="connect-actions">
+        <a class="btn booking-link" id="booking-slot" href="https://book-a-time.apps.grok.bot" target="_blank" rel="noopener">Book a time</a>
+      </div>
       <div class="connect-grid">
         <a class="connect-card" href="mailto:calvinrileyii@gmail.com">
           <p class="label">Email</p>
@@ -185,12 +188,6 @@
           <p>Public repositories and the work behind this site.</p>
           <span class="more">Open GitHub</span>
         </a>
-        <a class="connect-card" id="booking-slot" hidden href="#" rel="noopener">
-          <p class="label">Schedule</p>
-          <h3>Book a conversation</h3>
-          <p>Pick a time that works and we can talk through the work.</p>
-          <span class="more">Open scheduling</span>
-        </a>
       </div>
     </div>
   </section>
@@ -205,13 +202,19 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     (function () {
       var section = document.getElementById('connect');
-      var slot = document.getElementById('booking-slot');
-      if (!section || !slot) return;
+      if (!section) return;
       var url = (section.getAttribute('data-booking-url') || '').trim();
-      if (!url) return;
-      slot.hidden = false;
-      slot.setAttribute('href', url);
-      slot.setAttribute('target', '_blank');
+      var links = document.querySelectorAll('.booking-link');
+      if (!url) {
+        links.forEach(function (link) { link.hidden = true; });
+        return;
+      }
+      links.forEach(function (link) {
+        link.hidden = false;
+        link.setAttribute('href', url);
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener');
+      });
     })();
   </script>
 

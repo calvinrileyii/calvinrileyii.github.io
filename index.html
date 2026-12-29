@@ -35,8 +35,14 @@
       "https://www.linkedin.com/in/calvin-riley-ii/",
       "https://github.com/calvinrileyii",
       "https://pitchdesk.net",
-      "https://bookedby9.com"
+      "https://bookedby9.com",
+      "https://book-a-time.apps.grok.bot"
     ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "scheduling",
+      "url": "https://book-a-time.apps.grok.bot"
+    },
     "knowsAbout": [
       "Payments",
       "Merchant services",
@@ -166,7 +172,8 @@
     .sc-embed{margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
 
     /* Connect */
-    .connect-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+    .connect-actions{display:flex;justify-content:flex-start;margin:18px 0 8px}
+    .connect-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
     .connect-card{background:var(--bg-3);border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;min-height:148px;transition:border-color .2s,transform .08s}
     .connect-card:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
     .connect-card .label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);margin:0 0 8px}
@@ -174,7 +181,7 @@
     .connect-card p{color:var(--text-dim);font-size:.92rem;margin:0;flex-grow:1}
     .connect-card .more{color:var(--accent);font-weight:600;font-size:.9rem;margin-top:14px}
     #booking-slot[hidden]{display:none !important}
-    @media(max-width:760px){.connect-grid{grid-template-columns:1fr}}
+    @media(max-width:760px){.connect-grid{grid-template-columns:1fr}.connect-actions{justify-content:stretch}.connect-actions .btn{width:100%;text-align:center}}
 
     /* Footer */
     .footer{padding:40px 0 56px;text-align:center}
@@ -221,7 +228,8 @@
             <span class="chip">AI agent orchestration</span>
           </div>
           <div class="cta-row">
-            <a class="btn" href="#now">See current work</a>
+            <a class="btn booking-link" href="https://book-a-time.apps.grok.bot" target="_blank" rel="noopener">Book a time</a>
+            <a class="btn ghost" href="#now">See current work</a>
             <a class="btn ghost" href="Calvin_Riley_II_Resume.pdf" download>Download resume</a>
             <a class="btn ghost" href="https://www.linkedin.com/in/calvin-riley-ii/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
@@ -394,10 +402,10 @@
       <div class="item">
         <div class="top">
           <h3>Global Payments <span class="muted" style="font-weight:400;font-family:var(--font-body);font-size:.9rem;">· Remote</span></h3>
-          <span class="when">Oct 2020 to Present</span>
+          <span class="when">Oct 2020</span>
         </div>
-        <p class="role">Independent Sales Organization (ISO) · Owner-Operator <span class="concurrent">Concurrent</span></p>
-        <p>Own and operate an independent commerce book, originating and managing accounts including Canadian and cross-border merchants, with POS and software integrations and direct rate and commercial-term negotiation.</p>
+        <p class="role">Independent Sales Organization (ISO) · Owner-Operator</p>
+        <p>Owned and operated an independent commerce book, originating and managing accounts including Canadian and cross-border merchants, with POS and software integrations and direct rate and commercial-term negotiation.</p>
       </div>
 
       <div class="item">
@@ -540,14 +548,16 @@
 
   <!-- CONNECT
        Personal booking link:
-       Set data-booking-url on #connect to a public scheduling URL when one is ready.
-       The booking card stays hidden while the value is empty, so no placeholder copy is shown.
+       data-booking-url on #connect is the single source for every .booking-link on this page.
   -->
-  <section id="connect" data-booking-url="">
+  <section id="connect" data-booking-url="https://book-a-time.apps.grok.bot">
     <div class="wrap">
       <p class="section-label">Connect</p>
       <h2 class="sec">Let's talk</h2>
-      <p class="maxread muted">Open to conversations about ISO and ISV partnerships, PitchDesk, BookedBy9, and applied AI. Reach me through the public channels below.</p>
+      <p class="maxread muted">Open to conversations about ISO and ISV partnerships, PitchDesk, BookedBy9, and applied AI. Book a time, or use email, LinkedIn, and GitHub.</p>
+      <div class="connect-actions">
+        <a class="btn booking-link" id="booking-slot" href="https://book-a-time.apps.grok.bot" target="_blank" rel="noopener">Book a time</a>
+      </div>
       <div class="connect-grid">
         <a class="connect-card" href="mailto:calvinrileyii@gmail.com">
           <p class="label">Email</p>
@@ -567,12 +577,6 @@
           <p>Public repositories and the work behind this site.</p>
           <span class="more">Open GitHub</span>
         </a>
-        <a class="connect-card" id="booking-slot" hidden href="#" rel="noopener">
-          <p class="label">Schedule</p>
-          <h3>Book a conversation</h3>
-          <p>Pick a time that works and we can talk through the work.</p>
-          <span class="more">Open scheduling</span>
-        </a>
       </div>
     </div>
   </section>
@@ -587,13 +591,19 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     (function () {
       var section = document.getElementById('connect');
-      var slot = document.getElementById('booking-slot');
-      if (!section || !slot) return;
+      if (!section) return;
       var url = (section.getAttribute('data-booking-url') || '').trim();
-      if (!url) return;
-      slot.hidden = false;
-      slot.setAttribute('href', url);
-      slot.setAttribute('target', '_blank');
+      var links = document.querySelectorAll('.booking-link');
+      if (!url) {
+        links.forEach(function (link) { link.hidden = true; });
+        return;
+      }
+      links.forEach(function (link) {
+        link.hidden = false;
+        link.setAttribute('href', url);
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener');
+      });
     })();
   </script>
 </body>
