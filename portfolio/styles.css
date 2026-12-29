@@ -175,6 +175,7 @@ p { color: var(--text); }
 @media (max-width: 760px){ .kpis { grid-template-columns: 1fr; } }
 
 /* ---------- Connect ---------- */
+.connect-actions { display: flex; justify-content: flex-start; margin: 18px 0 8px; }
 .connect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
 .connect-card {
   background: var(--bg-3); border: 1px solid var(--border); border-radius: var(--radius);
@@ -187,7 +188,11 @@ p { color: var(--text); }
 .connect-card p { color: var(--text-dim); font-size: 0.92rem; margin: 0; flex-grow: 1; }
 .connect-card .more { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-top: 14px; }
 #booking-slot[hidden] { display: none !important; }
-@media (max-width: 760px) { .connect-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .connect-grid { grid-template-columns: 1fr; }
+  .connect-actions { justify-content: stretch; }
+  .connect-actions .btn { width: 100%; text-align: center; }
+}
 
 /* ---------- Footer ---------- */
 .footer { padding: 56px 0; text-align: center; }
